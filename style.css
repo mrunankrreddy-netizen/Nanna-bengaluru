@@ -1,0 +1,582 @@
+/* Remove default spacing so the map fills the entire screen. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  position: relative;
+  overflow: hidden;
+  background: #d7e2dd;
+}
+
+/* Make the Leaflet map fill the viewport. */
+#map {
+  width: 100%;
+  height: 100vh;
+  filter: saturate(1.08) contrast(1.03);
+}
+
+.hud {
+  position: absolute;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.top-hud {
+  top: 18px;
+  left: 18px;
+  right: auto;
+  max-width: 520px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(9, 18, 28, 0.74);
+  color: #f8fafc;
+  text-align: left;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+}
+
+.legend-hud {
+  right: 20px;
+  bottom: 20px;
+  min-width: 260px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.info-hud {
+  left: 20px;
+  bottom: 20px;
+  max-width: 380px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 250, 240, 0.88);
+  color: #1f2933;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  text-align: left;
+}
+
+.report-button {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 1100;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 18px 32px rgba(21, 128, 61, 0.3);
+}
+
+.chatbot-panel {
+  position: absolute;
+  right: 20px;
+  top: 86px;
+  z-index: 1200;
+  width: min(360px, calc(100vw - 32px));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  background: rgba(7, 16, 27, 0.84);
+  color: #f8fafc;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.chatbot-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 10px;
+  cursor: move;
+}
+
+.chatbot-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+.chatbot-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.chatbot-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.chatbot-body {
+  padding: 0 18px 18px;
+}
+
+.chatbot-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.chat-message {
+  max-width: 92%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  line-height: 1.45;
+}
+
+.chat-message p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.chat-message.bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.chatbot-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.chat-chip {
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.chatbot-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chatbot-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font: inherit;
+}
+
+.chatbot-input::placeholder {
+  color: rgba(248, 250, 252, 0.65);
+}
+
+.chatbot-send {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chatbot-panel.minimized .chatbot-body {
+  display: none;
+}
+
+.report-button:hover {
+  transform: translateY(-1px);
+}
+
+.report-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+}
+
+.hidden {
+  display: none;
+}
+
+.report-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 10, 18, 0.55);
+}
+
+.report-dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 480px);
+  padding: 22px;
+  border-radius: 24px;
+  background: #fffaf3;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+  transform: translate(-50%, -50%);
+}
+
+.report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-eyebrow {
+  color: #15803d;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #111827;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.report-form {
+  margin-top: 18px;
+}
+
+.form-label {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2933;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d0d7de;
+  border-radius: 14px;
+  background: #ffffff;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.location-mode-group {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #d0d7de;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2933;
+}
+
+.choice-row input {
+  margin: 0;
+}
+
+.custom-location-fields {
+  margin-top: 8px;
+}
+
+.custom-location-help {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff7e8;
+  color: #8a5a12;
+  font-size: 0.98rem;
+}
+
+.location-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #eefbf1;
+  color: #22633a;
+  font-size: 0.98rem;
+}
+
+.report-error {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fef2f2;
+  color: #b42318;
+  font-size: 0.98rem;
+}
+
+.image-preview {
+  width: 100%;
+  max-height: 220px;
+  margin-top: 14px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.form-actions {
+  margin-top: 18px;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewport-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 68%, rgba(0, 0, 0, 0.05) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), transparent 16%, transparent 84%, rgba(0, 0, 0, 0.1));
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #86efac;
+}
+
+.hud h1,
+.hud h2 {
+  margin: 0;
+  color: inherit;
+}
+
+.top-hud h1 {
+  font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
+
+.legend-hud h2,
+.info-hud h2 {
+  font-size: 1.5rem;
+}
+
+.hud p {
+  margin: 10px 0 0;
+  max-width: 760px;
+  font-size: 1.22rem;
+  line-height: 1.5;
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.info-hud p {
+  color: #475467;
+}
+
+.green {
+  background-color: #2e7d32;
+}
+
+.yellow {
+  background-color: #f9a825;
+}
+
+.orange {
+  background-color: #ef6c00;
+}
+
+.red {
+  background-color: #c62828;
+}
+
+.user-location-marker {
+  background: radial-gradient(circle at center, #60a5fa 0 35%, #2563eb 36% 100%);
+  border-color: #eff6ff;
+  box-shadow: 0 0 0 10px rgba(96, 165, 250, 0.2), 0 12px 24px rgba(37, 99, 235, 0.35);
+}
+
+.legend-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 1.1rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+/* Circular custom marker used by Leaflet. */
+.waste-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.18), 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Small popup typography cleanup. */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.18);
+}
+
+.leaflet-popup-content {
+  min-width: 180px;
+  margin: 14px 16px;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.trivia-card {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f7f4ed;
+}
+
+.trivia-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #22633a;
+}
+
+.trivia-text {
+  margin: 8px 0 0;
+}
+
+.trivia-button {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #1f7a4a;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+}
+
+.leaflet-control-zoom {
+  border: 0;
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.18);
+}
+
+.leaflet-control-zoom a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 1.45rem;
+  border-radius: 12px;
+}
+
+.leaflet-container {
+  font: 18px/1.6 Arial, sans-serif;
+}
+
+@media (max-width: 900px) {
+  .top-hud {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    max-width: none;
+    padding: 16px 16px 18px;
+  }
+
+  .top-hud h1 {
+    font-size: 2.1rem;
+  }
+
+  .hud p,
+  .legend-list li,
+  .leaflet-popup-content {
+    font-size: 1rem;
+  }
+
+  .legend-hud,
+  .info-hud {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+
+  .report-button {
+    right: 16px;
+    top: auto;
+    bottom: 16px;
+  }
+
+  .chatbot-panel {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 86px;
+    width: auto;
+  }
+
+  .legend-hud {
+    bottom: 82px;
+  }
+
+  .info-hud {
+    bottom: 246px;
+  }
+}
